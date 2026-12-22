@@ -1,0 +1,529 @@
+{
+  "version": 1,
+  "languageNormalization": [
+    { "input": "en", "expected": "en" },
+    { "input": "EN", "expected": "en" },
+    { "input": "en-US", "expected": "en" },
+    { "input": "en_US", "expected": "en" },
+    { "input": "eng", "expected": "en" },
+    { "input": "English", "expected": "en" },
+    { "input": " english ", "expected": "en" },
+    { "input": "en-GB", "expected": "en" },
+    { "input": "ja", "expected": "ja" },
+    { "input": "ja-JP", "expected": "ja" },
+    { "input": "jpn", "expected": "ja" },
+    { "input": "Japanese", "expected": "ja" },
+    { "input": "日本語", "expected": "ja" },
+    { "input": "zh", "expected": "zh" },
+    { "input": "zh-CN", "expected": "zh" },
+    { "input": "zh-Hant-TW", "expected": "zh" },
+    { "input": "zho", "expected": "zh" },
+    { "input": "chi", "expected": "zh" },
+    { "input": "cmn", "expected": "zh" },
+    { "input": "Chinese", "expected": "zh" },
+    { "input": "中文", "expected": "zh" },
+    { "input": "ko-KR", "expected": "ko" },
+    { "input": "kor", "expected": "ko" },
+    { "input": "한국어", "expected": "ko" },
+    { "input": "pt-BR", "expected": "pt" },
+    { "input": "por", "expected": "pt" },
+    { "input": "Português", "expected": "pt" },
+    { "input": "fr-CA", "expected": "fr" },
+    { "input": "fre", "expected": "fr" },
+    { "input": "français", "expected": "fr" },
+    { "input": "de-AT", "expected": "de" },
+    { "input": "ger", "expected": "de" },
+    { "input": "Deutsch", "expected": "de" },
+    { "input": "es-419", "expected": "es" },
+    { "input": "spa", "expected": "es" },
+    { "input": "Español", "expected": "es" },
+    { "input": "hin", "expected": "hi" },
+    { "input": "हिन्दी", "expected": "hi" },
+    { "input": "ara", "expected": "ar" },
+    { "input": "rus", "expected": "ru" },
+    { "input": "sv-SE", "expected": "sv" },
+    { "input": "swe", "expected": "sv" },
+    { "input": "iw", "expected": "he" },
+    { "input": "in-ID", "expected": "id" },
+    { "input": "fil", "expected": "fil" },
+    { "input": "xx", "expected": "xx" },
+    { "input": "xx-YY", "expected": "xx" },
+    { "input": "", "expected": null },
+    { "input": "   ", "expected": null },
+    { "input": null, "expected": null },
+    { "input": "und", "expected": null },
+    { "input": "UND", "expected": null },
+    { "input": "unknown", "expected": null },
+    { "input": "Unknown", "expected": null },
+    { "input": "unknown language", "expected": null },
+    { "input": "zxx", "expected": null },
+    { "input": "mul", "expected": null },
+    { "input": "mis", "expected": null },
+    { "input": "none", "expected": null },
+    { "input": "???", "expected": null },
+    { "input": "123", "expected": null },
+    { "input": "e", "expected": null },
+    { "input": "abcd", "expected": null },
+    { "input": "english (us)", "expected": null }
+  ],
+  "languageDisplayNames": [
+    { "code": "en", "expected": "English" },
+    { "code": "zh", "expected": "Chinese" },
+    { "code": "ja", "expected": "Japanese" },
+    { "code": "ko", "expected": "Korean" },
+    { "code": "es", "expected": "Spanish" },
+    { "code": "fr", "expected": "French" },
+    { "code": "de", "expected": "German" },
+    { "code": "hi", "expected": "Hindi" },
+    { "code": "ar", "expected": "Arabic" },
+    { "code": "pt", "expected": "Portuguese" },
+    { "code": "ru", "expected": "Russian" },
+    { "code": "it", "expected": "Italian" },
+    { "code": "nl", "expected": "Dutch" },
+    { "code": "tr", "expected": "Turkish" },
+    { "code": "vi", "expected": "Vietnamese" },
+    { "code": "th", "expected": "Thai" },
+    { "code": "id", "expected": "Indonesian" },
+    { "code": "ms", "expected": "Malay" },
+    { "code": "sv", "expected": "Swedish" },
+    { "code": "pl", "expected": "Polish" },
+    { "code": "uk", "expected": "Ukrainian" },
+    { "code": "he", "expected": "Hebrew" },
+    { "code": "fa", "expected": "Persian" },
+    { "code": "ur", "expected": "Urdu" },
+    { "code": "bn", "expected": "Bengali" },
+    { "code": "ta", "expected": "Tamil" },
+    { "code": "te", "expected": "Telugu" },
+    { "code": "mr", "expected": "Marathi" },
+    { "code": "gu", "expected": "Gujarati" },
+    { "code": "pa", "expected": "Punjabi" },
+    { "code": "kn", "expected": "Kannada" },
+    { "code": "ml", "expected": "Malayalam" },
+    { "code": "fil", "expected": "fil" }
+  ],
+  "computeCases": [
+    {
+      "name": "duration bucket boundaries are half-open [min, max)",
+      "tracks": [
+        { "id": "t_short", "durationSeconds": 599, "language": "en", "dedupeKey": "k1" },
+        { "id": "t_600", "durationSeconds": 600, "language": "en", "dedupeKey": "k2" },
+        { "id": "t_1799", "durationSeconds": 1799, "language": "en", "dedupeKey": "k3" },
+        { "id": "t_1800", "durationSeconds": 1800, "language": "en", "dedupeKey": "k4" },
+        { "id": "t_3599", "durationSeconds": 3599, "language": "en", "dedupeKey": "k5" },
+        { "id": "t_3600", "durationSeconds": 3600, "language": "en", "dedupeKey": "k6" },
+        { "id": "t_7199", "durationSeconds": 7199, "language": "en", "dedupeKey": "k7" },
+        { "id": "t_7200", "durationSeconds": 7200, "language": "en", "dedupeKey": "k8" },
+        { "id": "t_big", "durationSeconds": 100000, "language": "en", "dedupeKey": "k9" }
+      ],
+      "rules": [
+        { "id": "duration-short", "name": "Short", "dimension": "duration", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 0 }, { "field": "duration", "op": "lt", "value": 600 } ] } },
+        { "id": "duration-medium", "name": "Medium", "dimension": "duration", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 600 }, { "field": "duration", "op": "lt", "value": 1800 } ] } },
+        { "id": "duration-long", "name": "Long", "dimension": "duration", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 1800 }, { "field": "duration", "op": "lt", "value": 3600 } ] } },
+        { "id": "duration-extended", "name": "Extended", "dimension": "duration", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 3600 }, { "field": "duration", "op": "lt", "value": 7200 } ] } },
+        { "id": "duration-marathon", "name": "Marathon", "dimension": "duration", "condition": { "field": "duration", "op": "gte", "value": 7200 } }
+      ],
+      "overrides": [],
+      "options": { "now": 1000 },
+      "expected": {
+        "memberships": {
+          "duration-short": ["t_short"],
+          "duration-medium": ["t_600", "t_1799"],
+          "duration-long": ["t_1800", "t_3599"],
+          "duration-extended": ["t_3600", "t_7199"],
+          "duration-marathon": ["t_7200", "t_big"]
+        },
+        "skippedRuleIds": []
+      }
+    },
+    {
+      "name": "language rules normalize track language and route unknown to Unknown Language",
+      "tracks": [
+        { "id": "t_en", "durationSeconds": 100, "language": "en-US", "dedupeKey": "a" },
+        { "id": "t_ja", "durationSeconds": 100, "language": "ja", "dedupeKey": "b" },
+        { "id": "t_und", "durationSeconds": 100, "language": "und", "dedupeKey": "c" },
+        { "id": "t_null", "durationSeconds": 100, "language": null, "dedupeKey": "d" },
+        { "id": "t_fr", "durationSeconds": 100, "language": "fr-CA", "dedupeKey": "e" }
+      ],
+      "rules": [
+        { "id": "language-unknown", "name": "Unknown Language", "dimension": "language", "condition": { "field": "language", "op": "eq", "value": "__unknown__" }, "builtin": true, "language": "__unknown__" },
+        { "id": "language-ja", "name": "Japanese", "dimension": "language", "condition": { "field": "language", "op": "eq", "value": "ja" }, "autoGenerated": true, "language": "ja" },
+        { "id": "language-en", "name": "English", "dimension": "language", "condition": { "field": "language", "op": "eq", "value": "en" }, "autoGenerated": true, "language": "en" },
+        { "id": "language-fr", "name": "French", "dimension": "language", "condition": { "field": "language", "op": "eq", "value": "fr" }, "autoGenerated": true, "language": "fr" }
+      ],
+      "overrides": [],
+      "options": { "now": 2000 },
+      "expected": {
+        "memberships": {
+          "language-unknown": ["t_und", "t_null"],
+          "language-ja": ["t_ja"],
+          "language-en": ["t_en"],
+          "language-fr": ["t_fr"]
+        },
+        "skippedRuleIds": []
+      }
+    },
+    {
+      "name": "invalid duration and live streams are excluded from duration rules but still classified by language",
+      "tracks": [
+        { "id": "t_null", "durationSeconds": null, "language": "ja", "dedupeKey": "a" },
+        { "id": "t_zero", "durationSeconds": 0, "language": "en", "dedupeKey": "b" },
+        { "id": "t_negative", "durationSeconds": -5, "language": "en", "dedupeKey": "c" },
+        { "id": "t_live", "durationSeconds": 7200, "isLive": true, "language": "ja", "dedupeKey": "d" },
+        { "id": "t_valid", "durationSeconds": 60, "language": "ja", "dedupeKey": "e" }
+      ],
+      "rules": [
+        { "id": "duration-short", "name": "Short", "dimension": "duration", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 0 }, { "field": "duration", "op": "lt", "value": 600 } ] } },
+        { "id": "duration-medium", "name": "Medium", "dimension": "duration", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 600 }, { "field": "duration", "op": "lt", "value": 1800 } ] } },
+        { "id": "duration-long", "name": "Long", "dimension": "duration", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 1800 }, { "field": "duration", "op": "lt", "value": 3600 } ] } },
+        { "id": "duration-extended", "name": "Extended", "dimension": "duration", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 3600 }, { "field": "duration", "op": "lt", "value": 7200 } ] } },
+        { "id": "duration-marathon", "name": "Marathon", "dimension": "duration", "condition": { "field": "duration", "op": "gte", "value": 7200 } },
+        { "id": "language-ja", "name": "Japanese", "dimension": "language", "condition": { "field": "language", "op": "eq", "value": "ja" }, "autoGenerated": true, "language": "ja" }
+      ],
+      "overrides": [],
+      "options": { "now": 3000 },
+      "expected": {
+        "memberships": {
+          "duration-short": ["t_valid"],
+          "duration-medium": [],
+          "duration-long": [],
+          "duration-extended": [],
+          "duration-marathon": [],
+          "language-ja": ["t_null", "t_live", "t_valid"]
+        },
+        "skippedRuleIds": []
+      }
+    },
+    {
+      "name": "duplicate tracks are deduplicated by dedupeKey keeping the first occurrence",
+      "tracks": [
+        { "id": "t1", "durationSeconds": 100, "language": "en", "dedupeKey": "hash-a" },
+        { "id": "t2", "durationSeconds": 650, "language": "ja", "dedupeKey": "hash-b" },
+        { "id": "t3", "durationSeconds": 650, "language": "ja", "dedupeKey": "hash-a" }
+      ],
+      "rules": [
+        { "id": "duration-short", "name": "Short", "dimension": "duration", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 0 }, { "field": "duration", "op": "lt", "value": 600 } ] } },
+        { "id": "duration-medium", "name": "Medium", "dimension": "duration", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 600 }, { "field": "duration", "op": "lt", "value": 1800 } ] } },
+        { "id": "language-ja", "name": "Japanese", "dimension": "language", "condition": { "field": "language", "op": "eq", "value": "ja" }, "autoGenerated": true, "language": "ja" },
+        { "id": "language-en", "name": "English", "dimension": "language", "condition": { "field": "language", "op": "eq", "value": "en" }, "autoGenerated": true, "language": "en" }
+      ],
+      "overrides": [],
+      "options": { "now": 4000 },
+      "expected": {
+        "memberships": {
+          "duration-short": ["t1"],
+          "duration-medium": ["t2"],
+          "language-ja": ["t2"],
+          "language-en": ["t1"]
+        },
+        "skippedRuleIds": []
+      }
+    },
+    {
+      "name": "combined rules require duration bucket AND language",
+      "tracks": [
+        { "id": "t_med_ja", "durationSeconds": 900, "language": "ja", "dedupeKey": "a" },
+        { "id": "t_med_en", "durationSeconds": 1200, "language": "en", "dedupeKey": "b" },
+        { "id": "t_long_ja", "durationSeconds": 2000, "language": "ja", "dedupeKey": "c" },
+        { "id": "t_med_unknown_lang", "durationSeconds": 900, "language": null, "dedupeKey": "d" },
+        { "id": "t_med_ja_live", "durationSeconds": 900, "isLive": true, "language": "ja", "dedupeKey": "e" }
+      ],
+      "rules": [
+        { "id": "combined-medium-ja", "name": "Medium Japanese", "dimension": "combined", "language": "ja", "durationBucketId": "medium", "autoGenerated": true, "condition": { "all": [ { "field": "duration", "op": "gte", "value": 600 }, { "field": "duration", "op": "lt", "value": 1800 }, { "field": "language", "op": "eq", "value": "ja" } ] } },
+        { "id": "combined-long-ja", "name": "Long Japanese", "dimension": "combined", "language": "ja", "durationBucketId": "long", "autoGenerated": true, "condition": { "all": [ { "field": "duration", "op": "gte", "value": 1800 }, { "field": "duration", "op": "lt", "value": 3600 }, { "field": "language", "op": "eq", "value": "ja" } ] } },
+        { "id": "combined-medium-en", "name": "Medium English", "dimension": "combined", "language": "en", "durationBucketId": "medium", "autoGenerated": true, "condition": { "all": [ { "field": "duration", "op": "gte", "value": 600 }, { "field": "duration", "op": "lt", "value": 1800 }, { "field": "language", "op": "eq", "value": "en" } ] } }
+      ],
+      "overrides": [],
+      "options": { "now": 5000 },
+      "expected": {
+        "memberships": {
+          "combined-medium-ja": ["t_med_ja"],
+          "combined-long-ja": ["t_long_ja"],
+          "combined-medium-en": ["t_med_en"]
+        },
+        "skippedRuleIds": []
+      }
+    },
+    {
+      "name": "overrides: exclude removes a matching track, include pins a non-matching track at the end, duplicates and unknown track ids are ignored",
+      "tracks": [
+        { "id": "t1", "durationSeconds": 100, "language": "en", "dedupeKey": "a" },
+        { "id": "t2", "durationSeconds": 700, "language": "ja", "dedupeKey": "b" },
+        { "id": "t3", "durationSeconds": 300, "language": "en", "dedupeKey": "c" },
+        { "id": "t4", "durationSeconds": 800, "language": "en", "dedupeKey": "d" }
+      ],
+      "rules": [
+        { "id": "duration-short", "name": "Short", "dimension": "duration", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 0 }, { "field": "duration", "op": "lt", "value": 600 } ] } },
+        { "id": "language-ja", "name": "Japanese", "dimension": "language", "condition": { "field": "language", "op": "eq", "value": "ja" }, "autoGenerated": true, "language": "ja" }
+      ],
+      "overrides": [
+        { "playlistId": "duration-short", "trackId": "t1", "mode": "exclude" },
+        { "playlistId": "duration-short", "trackId": "t4", "mode": "include" },
+        { "playlistId": "duration-short", "trackId": "t2", "mode": "include" },
+        { "playlistId": "duration-short", "trackId": "t2", "mode": "include" },
+        { "playlistId": "duration-short", "trackId": "t_missing", "mode": "include" },
+        { "playlistId": "language-ja", "trackId": "t2", "mode": "exclude" }
+      ],
+      "options": { "now": 6000 },
+      "expected": {
+        "memberships": {
+          "duration-short": ["t3", "t4", "t2"],
+          "language-ja": []
+        },
+        "skippedRuleIds": []
+      }
+    },
+    {
+      "name": "override conflicts: last entry for the same playlist/track pair wins",
+      "tracks": [
+        { "id": "t1", "durationSeconds": 60, "language": "en", "dedupeKey": "a" },
+        { "id": "t2", "durationSeconds": 120, "language": "en", "dedupeKey": "b" },
+        { "id": "t3", "durationSeconds": 180, "language": "en", "dedupeKey": "c" },
+        { "id": "t4", "durationSeconds": 240, "language": "en", "dedupeKey": "d" }
+      ],
+      "rules": [
+        { "id": "duration-short", "name": "Short", "dimension": "duration", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 0 }, { "field": "duration", "op": "lt", "value": 600 } ] } }
+      ],
+      "overrides": [
+        { "playlistId": "duration-short", "trackId": "t1", "mode": "exclude" },
+        { "playlistId": "duration-short", "trackId": "t1", "mode": "include" },
+        { "playlistId": "duration-short", "trackId": "t4", "mode": "include" },
+        { "playlistId": "duration-short", "trackId": "t4", "mode": "exclude" },
+        { "playlistId": "duration-short", "trackId": "t2", "mode": "exclude" }
+      ],
+      "options": { "now": 7000 },
+      "expected": {
+        "memberships": {
+          "duration-short": ["t1", "t3"]
+        },
+        "skippedRuleIds": []
+      }
+    },
+    {
+      "name": "disabled rules are not materialized and do not count toward the cap",
+      "tracks": [
+        { "id": "t_s", "durationSeconds": 60, "language": "ja", "dedupeKey": "a" },
+        { "id": "t_m", "durationSeconds": 700, "language": "ja", "dedupeKey": "b" }
+      ],
+      "rules": [
+        { "id": "duration-short", "name": "Short", "dimension": "duration", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 0 }, { "field": "duration", "op": "lt", "value": 600 } ] } },
+        { "id": "duration-medium", "name": "Medium", "dimension": "duration", "enabled": false, "condition": { "all": [ { "field": "duration", "op": "gte", "value": 600 }, { "field": "duration", "op": "lt", "value": 1800 } ] } },
+        { "id": "language-ja", "name": "Japanese", "dimension": "language", "condition": { "field": "language", "op": "eq", "value": "ja" }, "autoGenerated": true, "language": "ja" }
+      ],
+      "overrides": [],
+      "options": { "now": 8000, "maxAutoPlaylists": 2 },
+      "expected": {
+        "memberships": {
+          "duration-short": ["t_s"],
+          "language-ja": ["t_s", "t_m"]
+        },
+        "skippedRuleIds": []
+      }
+    },
+    {
+      "name": "enabled rules beyond maxAutoPlaylists are skipped and reported",
+      "tracks": [
+        { "id": "t_s", "durationSeconds": 60, "language": "ja", "dedupeKey": "a" }
+      ],
+      "rules": [
+        { "id": "duration-short", "name": "Short", "dimension": "duration", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 0 }, { "field": "duration", "op": "lt", "value": 600 } ] } },
+        { "id": "duration-medium", "name": "Medium", "dimension": "duration", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 600 }, { "field": "duration", "op": "lt", "value": 1800 } ] } },
+        { "id": "duration-long", "name": "Long", "dimension": "duration", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 1800 }, { "field": "duration", "op": "lt", "value": 3600 } ] } },
+        { "id": "language-ja", "name": "Japanese", "dimension": "language", "condition": { "field": "language", "op": "eq", "value": "ja" }, "autoGenerated": true, "language": "ja" },
+        { "id": "duration-extended-off", "name": "Extended", "dimension": "duration", "enabled": false, "condition": { "all": [ { "field": "duration", "op": "gte", "value": 3600 }, { "field": "duration", "op": "lt", "value": 7200 } ] } }
+      ],
+      "overrides": [],
+      "options": { "now": 9000, "maxAutoPlaylists": 3 },
+      "expected": {
+        "memberships": {
+          "duration-short": ["t_s"],
+          "duration-medium": [],
+          "duration-long": []
+        },
+        "skippedRuleIds": ["language-ja"]
+      }
+    },
+    {
+      "name": "malformed conditions evaluate to false without throwing; nested all works",
+      "tracks": [
+        { "id": "t1", "durationSeconds": 60, "language": "en", "dedupeKey": "a" },
+        { "id": "t2", "durationSeconds": 900, "language": "ja", "dedupeKey": "b" }
+      ],
+      "rules": [
+        { "id": "r-empty-all", "name": "Empty", "dimension": "combined", "condition": { "all": [] } },
+        { "id": "r-bad-field", "name": "Bad field", "dimension": "combined", "condition": { "field": "genre", "op": "eq", "value": "jazz" } },
+        { "id": "r-bad-duration-op", "name": "Bad op", "dimension": "duration", "condition": { "field": "duration", "op": "neq", "value": 10 } },
+        { "id": "r-bad-duration-value", "name": "Bad value", "dimension": "duration", "condition": { "field": "duration", "op": "gte", "value": "600" } },
+        { "id": "r-bad-language-value", "name": "Bad language value", "dimension": "language", "condition": { "field": "language", "op": "eq", "value": 123 } },
+        { "id": "r-null-condition", "name": "Null", "dimension": "combined", "condition": null },
+        { "id": "r-ok-nested", "name": "Nested", "dimension": "combined", "condition": { "all": [ { "all": [ { "field": "duration", "op": "gte", "value": 0 }, { "field": "language", "op": "eq", "value": "en" } ] }, { "field": "duration", "op": "lt", "value": 600 } ] } }
+      ],
+      "overrides": [],
+      "options": { "now": 10000 },
+      "expected": {
+        "memberships": {
+          "r-empty-all": [],
+          "r-bad-field": [],
+          "r-bad-duration-op": [],
+          "r-bad-duration-value": [],
+          "r-bad-language-value": [],
+          "r-null-condition": [],
+          "r-ok-nested": ["t1"]
+        },
+        "skippedRuleIds": []
+      }
+    },
+    {
+      "name": "operator matrix: duration gte/lt/eq and language eq/neq with unknown language",
+      "tracks": [
+        { "id": "t1", "durationSeconds": 600, "language": "ja", "dedupeKey": "a" },
+        { "id": "t2", "durationSeconds": 599, "language": "en", "dedupeKey": "b" },
+        { "id": "t3", "durationSeconds": 3000, "language": null, "dedupeKey": "c" }
+      ],
+      "rules": [
+        { "id": "dur-gte", "name": "dur gte", "dimension": "duration", "condition": { "field": "duration", "op": "gte", "value": 600 } },
+        { "id": "dur-lt", "name": "dur lt", "dimension": "duration", "condition": { "field": "duration", "op": "lt", "value": 600 } },
+        { "id": "dur-eq", "name": "dur eq", "dimension": "duration", "condition": { "field": "duration", "op": "eq", "value": 600 } },
+        { "id": "lang-neq-ja", "name": "not ja", "dimension": "language", "condition": { "field": "language", "op": "neq", "value": "ja" } },
+        { "id": "lang-eq-ja-upper", "name": "ja upper", "dimension": "language", "condition": { "field": "language", "op": "eq", "value": "JA" } },
+        { "id": "lang-eq-unknown", "name": "unknown", "dimension": "language", "condition": { "field": "language", "op": "eq", "value": "__unknown__" } }
+      ],
+      "overrides": [],
+      "options": { "now": 11000 },
+      "expected": {
+        "memberships": {
+          "dur-gte": ["t1", "t3"],
+          "dur-lt": ["t2"],
+          "dur-eq": ["t1"],
+          "lang-neq-ja": ["t2"],
+          "lang-eq-ja-upper": ["t1"],
+          "lang-eq-unknown": ["t3"]
+        },
+        "skippedRuleIds": []
+      }
+    }
+  ],
+  "syncCases": [
+    {
+      "name": "fresh library generates language rules for present languages (sorted) and leaves unknown to the builtin rule",
+      "existingRules": "defaults",
+      "tracks": [
+        { "id": "t1", "durationSeconds": 100, "language": "ja", "dedupeKey": "a" },
+        { "id": "t2", "durationSeconds": 100, "language": "ja", "dedupeKey": "b" },
+        { "id": "t3", "durationSeconds": 100, "language": "en", "dedupeKey": "c" },
+        { "id": "t4", "durationSeconds": null, "language": null, "dedupeKey": "d" },
+        { "id": "t5", "durationSeconds": 100, "language": "en-US", "dedupeKey": "e" },
+        { "id": "t6", "durationSeconds": 100, "language": "und", "dedupeKey": "f" }
+      ],
+      "options": { "now": 1000, "combinedPlaylistsEnabled": false },
+      "expected": {
+        "ruleIds": [
+          "duration-short", "duration-medium", "duration-long", "duration-extended", "duration-marathon", "language-unknown",
+          "language-en", "language-ja"
+        ],
+        "addedRuleIds": ["language-en", "language-ja"],
+        "removedRuleIds": [],
+        "skippedGeneratedIds": [],
+        "rulesById": {
+          "language-en": { "name": "English", "dimension": "language", "condition": { "field": "language", "op": "eq", "value": "en" }, "language": "en", "durationBucketId": null, "autoGenerated": true, "builtin": false, "enabled": true },
+          "language-ja": { "name": "Japanese", "dimension": "language", "condition": { "field": "language", "op": "eq", "value": "ja" }, "language": "ja", "durationBucketId": null, "autoGenerated": true, "builtin": false, "enabled": true }
+        }
+      }
+    },
+    {
+      "name": "combined playlists enabled generates duration x language rules after language rules",
+      "existingRules": "defaults",
+      "tracks": [
+        { "id": "t1", "durationSeconds": 100, "language": "ja", "dedupeKey": "a" },
+        { "id": "t2", "durationSeconds": 100, "language": "en", "dedupeKey": "b" }
+      ],
+      "options": { "now": 2000, "combinedPlaylistsEnabled": true },
+      "expected": {
+        "ruleIds": [
+          "duration-short", "duration-medium", "duration-long", "duration-extended", "duration-marathon", "language-unknown",
+          "language-en", "language-ja",
+          "combined-short-en", "combined-medium-en", "combined-long-en", "combined-extended-en", "combined-marathon-en",
+          "combined-short-ja", "combined-medium-ja", "combined-long-ja", "combined-extended-ja", "combined-marathon-ja"
+        ],
+        "addedRuleIds": [
+          "language-en", "language-ja",
+          "combined-short-en", "combined-medium-en", "combined-long-en", "combined-extended-en", "combined-marathon-en",
+          "combined-short-ja", "combined-medium-ja", "combined-long-ja", "combined-extended-ja", "combined-marathon-ja"
+        ],
+        "removedRuleIds": [],
+        "skippedGeneratedIds": [],
+        "rulesById": {
+          "combined-medium-ja": { "name": "Medium Japanese", "dimension": "combined", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 600 }, { "field": "duration", "op": "lt", "value": 1800 }, { "field": "language", "op": "eq", "value": "ja" } ] }, "language": "ja", "durationBucketId": "medium", "autoGenerated": true, "builtin": false, "enabled": true },
+          "combined-marathon-ja": { "name": "Marathon Japanese", "dimension": "combined", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 7200 }, { "field": "language", "op": "eq", "value": "ja" } ] }, "language": "ja", "durationBucketId": "marathon", "autoGenerated": true, "builtin": false, "enabled": true },
+          "combined-short-en": { "name": "Short English", "dimension": "combined", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 0 }, { "field": "duration", "op": "lt", "value": 600 }, { "field": "language", "op": "eq", "value": "en" } ] }, "language": "en", "durationBucketId": "short", "autoGenerated": true, "builtin": false, "enabled": true }
+        }
+      }
+    },
+    {
+      "name": "disabling combined playlists removes auto-generated combined rules only and still generates missing language rules",
+      "existingRules": [
+        { "id": "duration-short", "name": "Short", "dimension": "duration", "builtin": true, "condition": { "all": [ { "field": "duration", "op": "gte", "value": 0 }, { "field": "duration", "op": "lt", "value": 600 } ] } },
+        { "id": "combined-short-en", "name": "Short English", "dimension": "combined", "language": "en", "durationBucketId": "short", "autoGenerated": true, "condition": { "all": [ { "field": "duration", "op": "gte", "value": 0 }, { "field": "duration", "op": "lt", "value": 600 }, { "field": "language", "op": "eq", "value": "en" } ] } },
+        { "id": "combined-medium-en", "name": "Medium English", "dimension": "combined", "language": "en", "durationBucketId": "medium", "condition": { "all": [ { "field": "duration", "op": "gte", "value": 600 }, { "field": "duration", "op": "lt", "value": 1800 }, { "field": "language", "op": "eq", "value": "en" } ] } }
+      ],
+      "tracks": [
+        { "id": "t1", "durationSeconds": 100, "language": "en", "dedupeKey": "a" }
+      ],
+      "options": { "now": 3000, "combinedPlaylistsEnabled": false },
+      "expected": {
+        "ruleIds": ["duration-short", "combined-medium-en", "language-en"],
+        "addedRuleIds": ["language-en"],
+        "removedRuleIds": ["combined-short-en"],
+        "skippedGeneratedIds": []
+      }
+    },
+    {
+      "name": "cap of 50: combined candidates beyond the cap are skipped and reported",
+      "existingRules": "defaults",
+      "tracks": [
+        { "id": "t_ar", "durationSeconds": 100, "language": "ar", "dedupeKey": "k_ar" },
+        { "id": "t_zh", "durationSeconds": 100, "language": "zh", "dedupeKey": "k_zh" },
+        { "id": "t_ja", "durationSeconds": 100, "language": "ja", "dedupeKey": "k_ja" },
+        { "id": "t_ko", "durationSeconds": 100, "language": "ko", "dedupeKey": "k_ko" },
+        { "id": "t_es", "durationSeconds": 100, "language": "es", "dedupeKey": "k_es" },
+        { "id": "t_fr", "durationSeconds": 100, "language": "fr", "dedupeKey": "k_fr" },
+        { "id": "t_de", "durationSeconds": 100, "language": "de", "dedupeKey": "k_de" },
+        { "id": "t_hi", "durationSeconds": 100, "language": "hi", "dedupeKey": "k_hi" },
+        { "id": "t_pt", "durationSeconds": 100, "language": "pt", "dedupeKey": "k_pt" },
+        { "id": "t_ru", "durationSeconds": 100, "language": "ru", "dedupeKey": "k_ru" },
+        { "id": "t_en", "durationSeconds": 100, "language": "en", "dedupeKey": "k_en" }
+      ],
+      "options": { "now": 4000, "combinedPlaylistsEnabled": true },
+      "expected": {
+        "ruleIds": [
+          "duration-short", "duration-medium", "duration-long", "duration-extended", "duration-marathon", "language-unknown",
+          "language-ar", "language-de", "language-en", "language-es", "language-fr", "language-hi", "language-ja", "language-ko", "language-pt", "language-ru", "language-zh",
+          "combined-short-ar", "combined-medium-ar", "combined-long-ar", "combined-extended-ar", "combined-marathon-ar",
+          "combined-short-de", "combined-medium-de", "combined-long-de", "combined-extended-de", "combined-marathon-de",
+          "combined-short-en", "combined-medium-en", "combined-long-en", "combined-extended-en", "combined-marathon-en",
+          "combined-short-es", "combined-medium-es", "combined-long-es", "combined-extended-es", "combined-marathon-es",
+          "combined-short-fr", "combined-medium-fr", "combined-long-fr", "combined-extended-fr", "combined-marathon-fr",
+          "combined-short-hi", "combined-medium-hi", "combined-long-hi", "combined-extended-hi", "combined-marathon-hi",
+          "combined-short-ja", "combined-medium-ja", "combined-long-ja"
+        ],
+        "addedRuleIds": [
+          "language-ar", "language-de", "language-en", "language-es", "language-fr", "language-hi", "language-ja", "language-ko", "language-pt", "language-ru", "language-zh",
+          "combined-short-ar", "combined-medium-ar", "combined-long-ar", "combined-extended-ar", "combined-marathon-ar",
+          "combined-short-de", "combined-medium-de", "combined-long-de", "combined-extended-de", "combined-marathon-de",
+          "combined-short-en", "combined-medium-en", "combined-long-en", "combined-extended-en", "combined-marathon-en",
+          "combined-short-es", "combined-medium-es", "combined-long-es", "combined-extended-es", "combined-marathon-es",
+          "combined-short-fr", "combined-medium-fr", "combined-long-fr", "combined-extended-fr", "combined-marathon-fr",
+          "combined-short-hi", "combined-medium-hi", "combined-long-hi", "combined-extended-hi", "combined-marathon-hi",
+          "combined-short-ja", "combined-medium-ja", "combined-long-ja"
+        ],
+        "removedRuleIds": [],
+        "skippedGeneratedIds": [
+          "combined-extended-ja", "combined-marathon-ja",
+          "combined-short-ko", "combined-medium-ko", "combined-long-ko", "combined-extended-ko", "combined-marathon-ko",
+          "combined-short-pt", "combined-medium-pt", "combined-long-pt", "combined-extended-pt", "combined-marathon-pt",
+          "combined-short-ru", "combined-medium-ru", "combined-long-ru", "combined-extended-ru", "combined-marathon-ru",
+          "combined-short-zh", "combined-medium-zh", "combined-long-zh", "combined-extended-zh", "combined-marathon-zh"
+        ]
+      }
+    }
+  ]
+}

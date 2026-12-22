@@ -1,0 +1,17 @@
+{
+  "name": "Player — local audio & video",
+  "short_name": "Player",
+  "description": "Local-first audio and video library with manual and rule-based auto playlists.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090c",
+  "theme_color": "#09090c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

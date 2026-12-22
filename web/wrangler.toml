@@ -1,0 +1,13 @@
+# Cloudflare Pages configuration (optional).
+# In the Cloudflare dashboard, connect the GitHub repo and use:
+#   Root directory:        web
+#   Build command:         npm run build
+#   Build output directory: dist
+#   Environment variable:  NODE_VERSION=22 (or any >= 20)
+#
+# This file lets `npx wrangler pages dev` / `wrangler pages deploy` pick up the
+# same output directory when run from web/.
+
+name = "player-web"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "./dist"

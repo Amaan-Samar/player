@@ -1,0 +1,25 @@
+{
+  "name": "player-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dual-platform audio/video player - web app (static, Cloudflare Pages ready)",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --serve",
+    "test": "node --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "music-metadata": "^13.6.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}

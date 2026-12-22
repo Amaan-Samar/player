@@ -1,0 +1,32 @@
+# Dependencies & build output
+node_modules/
+web/dist/
+web/.wrangler/
+.wrangler/
+*.tsbuildinfo
+
+# Android / Gradle
+android/.gradle/
+android/local.properties
+android/**/build/
+android/.idea/
+android/*.iml
+android/captures/
+android/.cxx/
+*.apk
+*.aab
+*.jks
+*.keystore
+!android/app/debug.keystore
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Logs & temp
+*.log
+npm-debug.log*
+/tmp/

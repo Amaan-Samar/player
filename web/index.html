@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#09090c" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Player — a local-first audio and video library with manual playlists and rule-based auto playlists. Your media stays on your device."
+    />
+    <title>Player — local audio &amp; video</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/assets/app.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <a class="brand" href="#/library" aria-label="Player — library">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Player</span>
+            <span class="brand-tag">Local audio &amp; video</span>
+          </span>
+        </a>
+        <nav class="nav" id="nav-desktop" aria-label="Main"></nav>
+        <div class="sidebar-foot" id="sidebar-foot"></div>
+      </aside>
+
+      <header class="topbar">
+        <a class="brand" href="#/library" aria-label="Player — library">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Player</span>
+            <span class="brand-tag">Local audio &amp; video</span>
+          </span>
+        </a>
+        <button type="button" class="btn btn-primary btn-sm" data-action="add-files" aria-label="Add media">
+          <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="M12 5v14" />
+          </svg>
+          <span>Add media</span>
+        </button>
+      </header>
+
+      <main id="view" class="view" tabindex="-1">
+        <div class="boot-splash" role="status" aria-live="polite">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </span>
+          <span>Opening your library…</span>
+        </div>
+      </main>
+
+      <footer id="player-bar" class="player-bar" aria-label="Player"></footer>
+      <nav id="nav-mobile" class="tabbar" aria-label="Main navigation"></nav>
+    </div>
+
+    <div id="now-playing" class="now-playing" aria-hidden="true"></div>
+
+    <div id="media-holder" class="media-holder">
+      <video id="media" playsinline preload="metadata"></video>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+    <input
+      type="file"
+      id="file-input"
+      multiple
+      hidden
+      accept="audio/*,video/*,.mp3,.m4a,.aac,.flac,.wav,.ogg,.oga,.opus,.webm,.mp4,.m4v,.mov,.mkv,.avi,.ts"
+    />
+
+    <noscript>
+      <div class="fatal-error">
+        <h1>JavaScript is required</h1>
+        <p>Player is a client-side app. Please enable JavaScript to build your library and play media.</p>
+      </div>
+    </noscript>
+
+    <script type="module" src="/assets/app.js"></script>
+  </body>
+</html>

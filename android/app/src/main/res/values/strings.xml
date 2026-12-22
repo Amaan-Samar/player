@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Player</string>
+    <string name="playback_channel_name">Playback</string>
+    <string name="playback_channel_description">Shows the currently playing track and playback controls.</string>
+</resources>
